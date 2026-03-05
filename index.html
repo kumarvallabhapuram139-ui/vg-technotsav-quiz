@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VG Technotsav Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>VG Technotsav</h1>
+<p class="subtitle">Student Registration</p>
+
+<form id="studentForm">
+<input required type="text" placeholder="Student Name" id="name">
+<input required type="text" placeholder="College Name" id="college">
+<input required type="text" placeholder="Branch" id="branch">
+<input required type="text" placeholder="Contact Number" id="contact">
+<input required type="email" placeholder="Email ID" id="email">
+<button type="submit">Start Quiz</button>
+</form>
+</div>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit",function(e){
+e.preventDefault();
+const data={
+name:document.getElementById("name").value,
+college:document.getElementById("college").value,
+branch:document.getElementById("branch").value,
+contact:document.getElementById("contact").value,
+email:document.getElementById("email").value
+}
+localStorage.setItem("student",JSON.stringify(data))
+window.location="quiz.html"
+})
+</script>
+
+</body>
+</html>
